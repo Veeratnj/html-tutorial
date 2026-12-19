@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>5. Forms</title>
+</head>
+<body>
+<a href='index.html'>Back to index</a>
+<h1>5. HTML Forms</h1>
+
+<h2>Introduction, Form Tag and Attributes</h2>
+<p>Forms collect user input and send it to a server.</p>
+<form action='https://httpbin.org/post' method='post' target='_blank'> <!-- action=where to send, method=GET/POST, target=_blank opens result in new tab -->
+
+<label for='name'>Name (text, required):</label> <!-- label linked to input by id -->
+<input type='text' id='name' name='name' placeholder='Enter name' required> <!-- text + placeholder + required -->
+<br><br>
+<label for='pwd'>Password:</label>
+<input type='password' id='pwd' name='pwd' minlength='6'> <!-- Hidden characters, min length validation -->
+<br><br>
+<label for='email'>Email:</label>
+<input type='email' id='email' name='email' placeholder='you@example.com'> <!-- Email format validation -->
+<br><br>
+<label for='age'>Age (number):</label>
+<input type='number' id='age' name='age' min='1' max='100'> <!-- Number with range -->
+<br><br>
+<label for='dob'>Date:</label>
+<input type='date' id='dob' name='dob'> <!-- Date picker -->
+<br><br>
+Gender: <!-- Radio buttons: one choice -->
+<input type='radio' id='m' name='gender' value='male'><label for='m'>Male</label> <!-- Same name = one group -->
+<input type='radio' id='f' name='gender' value='female'><label for='f'>Female</label>
+<br><br>
+Hobbies: <!-- Checkboxes: many choices -->
+<input type='checkbox' id='h1' name='hobby' value='coding'><label for='h1'>Coding</label>
+<input type='checkbox' id='h2' name='hobby' value='music'><label for='h2'>Music</label>
+<br><br>
+<label for='file'>File:</label>
+<input type='file' id='file' name='file'> <!-- File upload -->
+<br><br>
+<label for='range'>Range:</label>
+<input type='range' id='range' name='range' min='0' max='10'> <!-- Slider -->
+<br><br>
+<label for='color'>Color:</label>
+<input type='color' id='color' name='color'> <!-- Colour picker -->
+<br><br>
+<label for='msg'>Message (textarea):</label><br>
+<textarea id='msg' name='msg' rows='3' cols='30'></textarea> <!-- Multi-line text -->
+<br><br>
+<label for='city'>City (select):</label>
+<select id='city' name='city'> <!-- Dropdown -->
+<option value='chennai'>Chennai</option> <!-- Choice -->
+<option value='mumbai'>Mumbai</option>
+</select>
+<br><br>
+<input type='text' value='Cannot edit' readonly> <!-- readonly: visible, submitted, not editable -->
+<input type='text' value='Disabled' disabled> <!-- disabled: greyed, NOT submitted -->
+<br><br>
+<button type='button' onclick='alert("Button clicked")'>Button tag</button> <!-- Generic button -->
+<input type='submit' value='Submit'> <!-- Sends form; runs validation -->
+<input type='reset' value='Reset'> <!-- Clears form -->
+</form>
+
+<h2>Form Validation</h2>
+<p>Built-in validation uses required, min, max, minlength, pattern and input types like email.</p>
+
+<h2>GET vs POST</h2>
+<ul>
+<li>GET: data goes in the URL, can be bookmarked, not for sensitive data, limited length.</li>
+<li>POST: data goes in the request body, not shown in URL, used for passwords and large data.</li>
+</ul>
+</body>
+</html>

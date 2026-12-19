@@ -1,0 +1,99 @@
+<!DOCTYPE html> <!-- HTML5 -->
+<html lang='en'> <!-- Global attribute lang -->
+<head>
+<meta charset='UTF-8'> <!-- Character Encoding (UTF-8) -->
+<meta name='viewport' content='width=device-width, initial-scale=1.0'> <!-- Viewport for mobile -->
+<meta name='description' content='Advanced HTML topics tutorial'> <!-- Meta tag: SEO description -->
+<meta name='keywords' content='html, tutorial, advanced'> <!-- Meta tag: keywords -->
+<meta name='author' content='Veeratnj'> <!-- Meta tag: author -->
+<link rel='icon' href='favicon.ico'> <!-- Favicon: add your own favicon.ico -->
+<title>7. Advanced Topics</title> <!-- SEO: unique title -->
+<style> /* Drag area style */
+#box { width:120px; height:60px; border:2px dashed #555; } /* Drop zone */
+</style>
+</head>
+<body>
+<a href='index.html'>Back to index</a>
+<h1>7. HTML Advanced Topics</h1>
+
+<h2>Global Attributes</h2>
+<p id='p1' class='note' style='color:blue' title='Tooltip' hidden>Hidden paragraph</p> <!-- id, class, style, title, hidden work on any element -->
+<p lang='ta' dir='ltr' tabindex='0'>lang, dir and tabindex are also global.</p>
+
+<h2>Data Attributes (data-*)</h2>
+<button id='dbtn' data-user='42' data-role='admin'>Show data</button> <!-- Custom data stored on element -->
+<p id='dout'></p> <!-- Output place -->
+
+<h2>Meta Tags, SEO Basics, Favicon, Viewport, UTF-8</h2>
+<p>See the head of this file. SEO basics: unique title, meta description, one h1, alt text on images, semantic tags and clean URLs.</p>
+
+<h2>HTML Entities</h2>
+<p>&lt;div&gt; &amp; &copy; &#8377;</p> <!-- Entities -->
+
+<h2>Accessibility (ARIA)</h2>
+<button aria-label='Close dialog'>X</button> <!-- aria-label gives screen readers a name -->
+<div role='alert' aria-live='polite'>Status messages for assistive tech</div> <!-- role + live region -->
+
+<h2>HTML Canvas</h2>
+<canvas id='cv' width='200' height='80' style='border:1px solid #000'></canvas> <!-- Drawing area -->
+
+<h2>SVG</h2>
+<svg width='100' height='100'> <!-- Vector graphic -->
+<circle cx='50' cy='50' r='40' fill='orange' stroke='black'></circle> <!-- Circle -->
+</svg>
+
+<h2>Drag and Drop</h2>
+<div id='drag' draggable='true'>Drag me</div> <!-- draggable element -->
+<div id='box'>Drop here</div> <!-- Drop zone -->
+
+<h2>Web Storage API</h2>
+<button id='save'>Save to localStorage</button> <!-- Saves a value -->
+<p id='stored'></p>
+
+<h2>Geolocation API</h2>
+<button id='geo'>Get my location</button> <!-- Asks permission -->
+<p id='geoout'></p>
+
+<h2>Web Workers</h2>
+<button id='wk'>Run worker</button> <!-- Runs code in background thread -->
+<p id='wkout'></p>
+
+<h2>Content Editable</h2>
+<p contenteditable='true' style='border:1px solid #999'>Click and edit this text.</p> <!-- User can edit -->
+
+<h2>Picture and Source Elements</h2>
+<picture> <!-- Responsive images -->
+<source media='(min-width:600px)' srcset='https://picsum.photos/400/150'> <!-- Large screens -->
+<img src='https://picsum.photos/200/100' alt='Responsive image'> <!-- Default / fallback -->
+</picture>
+
+<script> // JavaScript for the demos above
+document.getElementById('dbtn').onclick = function () { // Data attribute demo
+  document.getElementById('dout').textContent = 'user=' + this.dataset.user + ', role=' + this.dataset.role; // dataset reads data-*
+};
+var c = document.getElementById('cv').getContext('2d'); // Canvas 2D context
+c.fillStyle = 'green'; // Fill colour
+c.fillRect(10, 10, 100, 50); // Draw rectangle x,y,w,h
+var drag = document.getElementById('drag'); // Drag source
+var box = document.getElementById('box'); // Drop target
+drag.ondragstart = function (e) { e.dataTransfer.setData('text', 'drag'); }; // Start drag
+box.ondragover = function (e) { e.preventDefault(); }; // Allow drop
+box.ondrop = function (e) { e.preventDefault(); box.appendChild(drag); }; // Move element on drop
+document.getElementById('save').onclick = function () { // Web Storage demo
+  localStorage.setItem('name', 'Veera'); // Save
+  document.getElementById('stored').textContent = 'Saved: ' + localStorage.getItem('name'); // Read
+};
+document.getElementById('geo').onclick = function () { // Geolocation demo
+  navigator.geolocation.getCurrentPosition(function (p) { // Success
+    document.getElementById('geoout').textContent = p.coords.latitude + ', ' + p.coords.longitude; // Show coords
+  }, function (err) { document.getElementById('geoout').textContent = err.message; }); // Error
+};
+document.getElementById('wk').onclick = function () { // Web Worker demo
+  var blob = new Blob(['onmessage=function(e){postMessage(e.data*2)}']); // Inline worker code
+  var w = new Worker(URL.createObjectURL(blob)); // Create worker
+  w.onmessage = function (e) { document.getElementById('wkout').textContent = 'Worker result: ' + e.data; }; // Receive result
+  w.postMessage(21); // Send data
+};
+</script>
+</body>
+</html>

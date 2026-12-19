@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>4. Tables</title>
+<style> /* Simple CSS for padding/spacing demo */
+table.styled { border-collapse: separate; border-spacing: 10px; } /* Space between cells */
+table.styled td, table.styled th { border: 1px solid #333; padding: 12px; } /* Space inside cells */
+</style>
+</head>
+<body>
+<a href='index.html'>Back to index</a>
+<h1>4. HTML Tables</h1>
+
+<h2>Introduction to Tables</h2>
+<p>Tables show data in rows and columns.</p>
+
+<h2>Table, Row, Header, Data</h2>
+<table border='1'> <!-- table = whole table -->
+<tr> <!-- tr = table row -->
+<th>Name</th> <!-- th = header cell (bold, centred) -->
+<th>City</th>
+</tr>
+<tr>
+<td>Ravi</td> <!-- td = data cell -->
+<td>Chennai</td>
+</tr>
+</table>
+
+<h2>Caption, Head, Body and Footer</h2>
+<table border='1'>
+<caption>Marks</caption> <!-- Title of table -->
+<thead> <!-- Header group -->
+<tr><th>Subject</th><th>Score</th></tr>
+</thead>
+<tbody> <!-- Body group -->
+<tr><td>Maths</td><td>90</td></tr>
+<tr><td>Science</td><td>85</td></tr>
+</tbody>
+<tfoot> <!-- Footer group -->
+<tr><td>Total</td><td>175</td></tr>
+</tfoot>
+</table>
+
+<h2>Cell Padding and Spacing</h2>
+<table class='styled'> <!-- CSS padding (inside cell) and border-spacing (between cells) -->
+<tr><th>A</th><th>B</th></tr>
+<tr><td>1</td><td>2</td></tr>
+</table>
+
+<h2>colspan</h2>
+<table border='1'>
+<tr><th colspan='2'>Merged across 2 columns</th></tr> <!-- colspan merges columns -->
+<tr><td>Left</td><td>Right</td></tr>
+</table>
+
+<h2>rowspan</h2>
+<table border='1'>
+<tr><td rowspan='2'>Merged down 2 rows</td><td>Top</td></tr> <!-- rowspan merges rows -->
+<tr><td>Bottom</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html> <!-- HTML5 -->
+<html lang='en'>
+<head>
+<meta charset='UTF-8'> <!-- Encoding -->
+<title>2. Lists and Links</title> <!-- Tab title -->
+</head>
+<body id='top'> <!-- id='top' is target for internal link -->
+<a href='index.html'>Back to index</a>
+<h1>2. HTML Lists and Links</h1>
+
+<h2>Ordered List (ol)</h2>
+<ol> <!-- Numbered list -->
+<li>First</li> <!-- Item -->
+<li>Second</li>
+<li>Third</li>
+</ol>
+<ol type='A' start='3'> <!-- Letters, starting at C -->
+<li>Item C</li>
+<li>Item D</li>
+</ol>
+
+<h2>Unordered List (ul)</h2>
+<ul> <!-- Bullet list -->
+<li>Apple</li>
+<li>Banana</li>
+</ul>
+
+<h2>Description List (dl)</h2>
+<dl> <!-- Description list -->
+<dt>HTML</dt> <!-- Term -->
+<dd>Structure of web pages</dd> <!-- Description -->
+<dt>CSS</dt>
+<dd>Style of web pages</dd>
+</dl>
+
+<h2>Nested Lists</h2>
+<ul>
+<li>Fruits <!-- Parent item -->
+<ul> <!-- List inside an item -->
+<li>Mango</li>
+<li>Orange</li>
+</ul>
+</li>
+<li>Vegetables</li>
+</ul>
+
+<h2>Anchor Tag (a)</h2>
+<p><a href='https://www.example.com'>Basic link using a and href</a></p> <!-- href = target URL -->
+
+<h2>Internal Links</h2>
+<p><a href='#top'>Jump to top of this page</a></p> <!-- Link to id on same page -->
+<p><a href='01-html-fundamentals.html'>Go to another page in this site</a></p> <!-- Relative link -->
+
+<h2>External Links</h2>
+<p><a href='https://www.google.com'>Google</a></p> <!-- Full URL -->
+
+<h2>Email Links (mailto)</h2>
+<p><a href='mailto:someone@example.com?subject=Hello'>Send email</a></p> <!-- Opens mail app -->
+
+<h2>Telephone Links (tel)</h2>
+<p><a href='tel:+911234567890'>Call +91 1234567890</a></p> <!-- Opens dialer -->
+
+<h2>Opening Links in a New Tab</h2>
+<p><a href='https://www.google.com' target='_blank' rel='noopener noreferrer'>Open in new tab</a></p> <!-- target=_blank = new tab; rel for security -->
+</body>
+</html>
