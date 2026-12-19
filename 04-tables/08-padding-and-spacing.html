@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Cell Padding and Spacing</title>
+<style> /* Modern way: CSS */
+.pad td { padding: 15px; border: 1px solid #333; } /* padding = space inside cell */
+.space { border-spacing: 15px; border-collapse: separate; } /* spacing = gap between cells */
+.space td { border: 1px solid #333; }
+</style>
+</head>
+<body>
+<h1>Cell Padding and Spacing</h1>
+<p>Old attributes: cellpadding (inside cell) and cellspacing (between cells).</p>
+<table border='1' cellpadding='15' cellspacing='0'> <!-- Old HTML attribute method -->
+<tr><td>Padding 15</td><td>Spacing 0</td></tr>
+</table>
+<br>
+<table class='pad'> <!-- CSS padding -->
+<tr><td>CSS padding</td><td>15px</td></tr>
+</table>
+<br>
+<table class='space'> <!-- CSS spacing -->
+<tr><td>CSS spacing</td><td>15px</td></tr>
+</table>
+</body>
+</html>
