@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>GET vs POST</title>
+</head>
+<body>
+<h1>GET vs POST</h1>
+<form action='https://httpbin.org/get' method='get' target='_blank'> <!-- GET: data appears in the URL -->
+<input type='text' name='q' placeholder='GET data'>
+<input type='submit' value='Send GET'>
+</form>
+<br>
+<form action='https://httpbin.org/post' method='post' target='_blank'> <!-- POST: data goes in the request body -->
+<input type='text' name='q' placeholder='POST data'>
+<input type='submit' value='Send POST'>
+</form>
+<table border='1'>
+<tr><th></th><th>GET</th><th>POST</th></tr>
+<tr><td>Data location</td><td>URL</td><td>Request body</td></tr>
+<tr><td>Bookmarkable</td><td>Yes</td><td>No</td></tr>
+<tr><td>Sensitive data</td><td>Avoid</td><td>Better</td></tr>
+<tr><td>Size limit</td><td>URL length</td><td>Large</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Select and Option</title>
+</head>
+<body>
+<h1>Select and Option</h1>
+<form>
+<label for='ct'>City:</label>
+<select id='ct' name='ct'> <!-- Dropdown list -->
+<option value=''>-- Choose --</option> <!-- option = one choice -->
+<option value='chennai' selected>Chennai</option> <!-- selected = default -->
+<option value='delhi'>Delhi</option>
+<optgroup label='South'> <!-- optgroup groups options -->
+<option value='kochi'>Kochi</option>
+</optgroup>
+</select>
+<br><br>
+<select name='multi' multiple size='3'> <!-- multiple = choose many with Ctrl -->
+<option>One</option>
+<option>Two</option>
+<option>Three</option>
+</select>
+</form>
+</body>
+</html>
