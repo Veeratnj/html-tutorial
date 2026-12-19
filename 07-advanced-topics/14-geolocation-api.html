@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Geolocation API</title>
+</head>
+<body>
+<h1>Geolocation API</h1>
+<button id='go'>Get my location</button> <!-- Browser will ask permission -->
+<p id='out'></p>
+<script>
+document.getElementById('go').onclick = function () {
+  if (!navigator.geolocation) { out.textContent = 'Not supported'; return; } // Feature check
+  navigator.geolocation.getCurrentPosition(function (p) { // Success callback
+    document.getElementById('out').textContent = 'Lat: ' + p.coords.latitude + ', Lon: ' + p.coords.longitude; // Coordinates
+  }, function (err) { // Error callback
+    document.getElementById('out').textContent = 'Error: ' + err.message;
+  });
+};
+</script>
+<p>Needs https or localhost to work.</p>
+</body>
+</html>

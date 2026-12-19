@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Web Workers</title>
+</head>
+<body>
+<h1>Web Workers</h1>
+<button id='run'>Run heavy task</button> <!-- Starts worker -->
+<p id='out'></p>
+<script>
+document.getElementById('run').onclick = function () {
+  var code = 'onmessage = function (e) { var s = 0; for (var i = 0; i < e.data; i++) { s += i; } postMessage(s); };'; // Worker code as text
+  var worker = new Worker(URL.createObjectURL(new Blob([code]))); // Worker from a Blob (no separate file needed)
+  worker.onmessage = function (e) { // Result from worker
+    document.getElementById('out').textContent = 'Sum: ' + e.data;
+    worker.terminate(); // Stop worker
+  };
+  worker.postMessage(100000000); // Send data; page stays responsive
+};
+</script>
+</body>
+</html>

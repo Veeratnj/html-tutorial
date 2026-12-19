@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Picture and Source</title>
+</head>
+<body>
+<h1>Picture and Source Elements</h1>
+<picture> <!-- Lets the browser pick the best image -->
+<source media='(min-width:800px)' srcset='https://picsum.photos/800/300'> <!-- Large screens -->
+<source media='(min-width:400px)' srcset='https://picsum.photos/400/200'> <!-- Medium screens -->
+<img src='https://picsum.photos/200/100' alt='Responsive sample'> <!-- Fallback and required -->
+</picture>
+<picture>
+<source type='image/webp' srcset='photo.webp'> <!-- Use modern format if supported -->
+<img src='https://picsum.photos/200/100' alt='Format fallback sample'>
+</picture>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>HTML Canvas</title>
+</head>
+<body>
+<h1>HTML Canvas</h1>
+<canvas id='c' width='300' height='150' style='border:1px solid #000'>Canvas not supported</canvas> <!-- Drawing area -->
+<script>
+var ctx = document.getElementById('c').getContext('2d'); // 2D drawing context
+ctx.fillStyle = 'orange'; // Fill colour
+ctx.fillRect(20, 20, 100, 60); // Rectangle x, y, width, height
+ctx.beginPath(); // Start a path
+ctx.arc(200, 75, 40, 0, 2 * Math.PI); // Circle
+ctx.strokeStyle = 'blue'; // Line colour
+ctx.stroke(); // Draw outline
+ctx.font = '16px Arial'; // Text font
+ctx.fillStyle = 'black';
+ctx.fillText('Canvas text', 20, 120); // Draw text
+</script>
+</body>
+</html>

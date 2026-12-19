@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Drag and Drop</title>
+<style>
+#zone { width:200px; height:100px; border:2px dashed #555; margin-top:10px; } /* Drop area */
+</style>
+</head>
+<body>
+<h1>Drag and Drop</h1>
+<div id='item' draggable='true'>Drag me</div> <!-- draggable element -->
+<div id='zone'>Drop here</div> <!-- Target -->
+<script>
+var item = document.getElementById('item'); // Source
+var zone = document.getElementById('zone'); // Target
+item.ondragstart = function (e) { e.dataTransfer.setData('text', 'item'); }; // Start dragging
+zone.ondragover = function (e) { e.preventDefault(); }; // Needed to allow drop
+zone.ondrop = function (e) { e.preventDefault(); zone.appendChild(item); }; // Move element on drop
+</script>
+</body>
+</html>

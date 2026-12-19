@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Data Attributes</title>
+</head>
+<body>
+<h1>Data Attributes (data-*)</h1>
+<button id='btn' data-user-id='42' data-role='admin'>Show data</button> <!-- Custom data stored on the element -->
+<p id='out'></p> <!-- Output area -->
+<script>
+var b = document.getElementById('btn'); // Find the button
+b.onclick = function () { // On click
+  document.getElementById('out').textContent = 'id=' + b.dataset.userId + ', role=' + b.dataset.role; // dataset: data-user-id becomes userId
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Accessibility (ARIA)</title>
+</head>
+<body>
+<h1>Accessibility (ARIA)</h1>
+<button aria-label='Close dialog'>X</button> <!-- aria-label gives screen readers a name -->
+<div role='alert'>Form saved successfully.</div> <!-- role announces importance -->
+<nav aria-label='Main navigation'> <!-- Labels a landmark -->
+<a href='#' aria-current='page'>Home</a> <!-- aria-current marks current page -->
+</nav>
+<input type='text' aria-describedby='hint' placeholder='Username'> <!-- Links input to a hint -->
+<p id='hint'>Use 3 to 10 letters.</p>
+<div aria-live='polite' id='live'></div> <!-- Announces changes politely -->
+<img src='https://picsum.photos/60' alt='' aria-hidden='true'> <!-- Decorative image hidden from screen readers -->
+</body>
+</html>
